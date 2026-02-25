@@ -61,14 +61,14 @@ describe('Initial rendering', () => {
     expect(screen.getByText('No notes yet. Start typing to begin.')).toBeInTheDocument()
   })
 
-  test('renders all 42 available notes', () => {
+  test('renders all 43 available notes', () => {
     render(<FingertipNoting />)
     const expectedAbbreviations = [
-      'av', 'br', 'cl', 'cm', 'cr', 'dj', 'fl', 'fr', 'hp', 'hr',
+      'vr', 'br', 'cl', 'cm', 'cr', 'dj', 'fl', 'fr', 'hp', 'hr',
       'hs', 'hv', 'jy', 'mg', 'mp', 'ms', 'ng', 'nl', 'nn', 'np',
       'nt', 'nx', 'pl', 'pn', 'pr', 'ps', 'rl', 'rr', 'rs', 'rx',
       'sd', 'ss', 'tc', 'tg', 'tk', 'tn', 'tt', 'tw', 'vb', 'wd',
-      'wn', 'wr',
+      'wn', 'wr', 'wy',
     ]
     const availableNotesSection = document.getElementById('fn-available-notes')
     expectedAbbreviations.forEach((abbr) => {
@@ -179,7 +179,7 @@ describe('Valid note entry', () => {
     expect(screen.getByText(/33%/)).toBeInTheDocument()
   })
 
-  test('last noted shows correct category badge', async () => {
+  test('last noted shows correct category color', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
     render(<FingertipNoting />)
 
@@ -187,7 +187,7 @@ describe('Valid note entry', () => {
     act(() => jest.advanceTimersByTime(100))
 
     const inputArea = document.getElementById('fn-input-area')
-    expect(within(inputArea).getByText('thoughts')).toBeInTheDocument()
+    expect(within(inputArea).getByText('thinking')).toBeInTheDocument()
   })
 })
 
@@ -465,7 +465,7 @@ describe('Stats panel', () => {
     await logMultipleNotes(user, ['hs', 'hs', 'fr'])
     await user.click(screen.getByText(/Show detailed stats/))
 
-    expect(screen.getByText('2 / 42')).toBeInTheDocument()
+    expect(screen.getByText('2 / 43')).toBeInTheDocument()
   })
 
   test('most noted shows correct top notes', async () => {
@@ -539,7 +539,7 @@ describe('Tour', () => {
     await user.click(screen.getByText('Tour'))
 
     const config = driver.mock.calls[0][0]
-    expect(config.steps[0].popover.title).toBe('Welcome to Fingertip Noting')
+    expect(config.steps[0].popover.title).toBe('Tour — Welcome to Fingertip Noting')
     expect(config.steps[0].element).toBeUndefined()
   })
 

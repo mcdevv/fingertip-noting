@@ -1,5 +1,4 @@
-import { Note, sortAscending, SENTIMENT_COLORS, SentimentValue } from '../data/notes'
-import CategoryBadge from './CategoryBadge'
+import { Note, sortAscending, CATEGORY_STYLES, Category } from '../data/notes'
 
 interface AvailableNotesProps {
   filteredData: Note[]
@@ -48,7 +47,9 @@ export default function AvailableNotes({
                 onClick={() => onCategoryChange(cat)}
                 className={`text-[10px] px-2 py-0.5 rounded-full border transition-colors ${
                   isActive
-                    ? 'bg-gray-700 text-white border-gray-700'
+                    ? cat === 'all'
+                      ? 'bg-gray-700 text-white border-gray-700'
+                      : `${CATEGORY_STYLES[cat as Category].badge} font-semibold`
                     : 'bg-white text-gray-400 border-gray-200 hover:text-gray-600 hover:border-gray-300'
                 }`}
               >
@@ -64,22 +65,19 @@ export default function AvailableNotes({
           available notes.
         </p>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5">
         {sorted.map((item) => (
           <div
             key={item.abbreviation}
-            title={`${item.meaning} — ${item.category}, sentiment: ${item.sentiment}/5`}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg ${SENTIMENT_COLORS[item.sentiment as SentimentValue].bg} ${SENTIMENT_COLORS[item.sentiment as SentimentValue].border} border transition-colors`}
+            title={`${item.meaning} — ${item.category}`}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg ${CATEGORY_STYLES[item.category].bg} ${CATEGORY_STYLES[item.category].border} border transition-colors`}
           >
             <span
-              className={`font-mono font-bold text-sm ${SENTIMENT_COLORS[item.sentiment as SentimentValue].text}`}
+              className={`font-mono font-bold text-sm ${CATEGORY_STYLES[item.category].text}`}
             >
               {item.abbreviation}
             </span>
             <span className="text-sm text-gray-600">{item.meaning}</span>
-            <span className="ml-auto">
-              <CategoryBadge category={item.category} />
-            </span>
           </div>
         ))}
       </div>

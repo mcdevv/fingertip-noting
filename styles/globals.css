@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  font-size: 18px;
+}
+
+/* Golden Ratio type scale: base 18px × φ (1.618) */
+/* sm ~11px, base 18px, lg ~29px, xl ~47px */
+
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-3px); }

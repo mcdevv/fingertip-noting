@@ -1,4 +1,4 @@
-import { data, Note, SENTIMENT_COLORS, SentimentValue } from '../data/notes'
+import { data, Note, CATEGORY_STYLES } from '../data/notes'
 
 interface NotedListProps {
   notes: Note[]
@@ -33,7 +33,7 @@ export default function NotedList({ notes }: NotedListProps) {
               >
                 <div className="flex items-center gap-2">
                   <span
-                    className={`font-mono font-bold text-sm ${SENTIMENT_COLORS[item.sentiment as SentimentValue].text}`}
+                    className={`font-mono font-bold text-sm ${CATEGORY_STYLES[item.category].text}`}
                   >
                     {abbreviation}
                   </span>

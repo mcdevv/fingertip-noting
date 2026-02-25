@@ -1,8 +1,8 @@
 import { data, sortAscending, SENTIMENT_COLORS, CATEGORY_STYLES } from '../../data/notes'
 
 describe('notes data', () => {
-  test('has 42 notes', () => {
-    expect(data).toHaveLength(42)
+  test('has 43 notes', () => {
+    expect(data).toHaveLength(43)
   })
 
   test('every note has required fields', () => {
