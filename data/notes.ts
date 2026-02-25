@@ -19,6 +19,7 @@ export interface SentimentColorSet {
 export interface CategoryStyleSet {
   bg: string
   text: string
+  border: string
   badge: string
 }
 
@@ -44,12 +45,12 @@ export function sortAscending<T>({
 
 // --- Note data ---
 export const data: Note[] = [
-  { abbreviation: 'av', meaning: 'aversion', category: 'emotions', sentiment: 1 },
+  { abbreviation: 'vr', meaning: 'aversion', category: 'emotions', sentiment: 1 },
   { abbreviation: 'br', meaning: 'boredom', category: 'thoughts', sentiment: 2 },
   { abbreviation: 'cl', meaning: 'coolness', category: 'emotions', sentiment: 3 },
   { abbreviation: 'cm', meaning: 'calm', category: 'emotions', sentiment: 4 },
   { abbreviation: 'cr', meaning: 'curiosity', category: 'emotions', sentiment: 4 },
-  { abbreviation: 'dj', meaning: 'adjusting', category: 'emotions', sentiment: 3 },
+  { abbreviation: 'dj', meaning: 'adjusting', category: 'body sensations', sentiment: 3 },
   { abbreviation: 'fl', meaning: 'flowing', category: 'emotions', sentiment: 3 },
   { abbreviation: 'fr', meaning: 'fear', category: 'emotions', sentiment: 1 },
   { abbreviation: 'hp', meaning: 'hope', category: 'emotions', sentiment: 5 },
@@ -59,13 +60,13 @@ export const data: Note[] = [
   { abbreviation: 'jy', meaning: 'joy', category: 'emotions', sentiment: 5 },
   { abbreviation: 'mg', meaning: 'imaging', category: 'thoughts', sentiment: 4 },
   { abbreviation: 'mp', meaning: 'impatience', category: 'thoughts', sentiment: 2 },
-  { abbreviation: 'ms', meaning: 'amusement', category: 'thoughts', sentiment: 4 },
+  { abbreviation: 'ms', meaning: 'amusement', category: 'emotions', sentiment: 4 },
   { abbreviation: 'ng', meaning: 'anger', category: 'emotions', sentiment: 1 },
   { abbreviation: 'nl', meaning: 'neutral', category: 'emotions', sentiment: 3 },
-  { abbreviation: 'nn', meaning: 'planning', category: 'body sensations', sentiment: 3 },
+  { abbreviation: 'nn', meaning: 'planning', category: 'thoughts', sentiment: 3 },
   { abbreviation: 'np', meaning: 'unpleasant', category: 'emotions', sentiment: 2 },
   { abbreviation: 'nt', meaning: 'interest', category: 'emotions', sentiment: 5 },
-  { abbreviation: 'nx', meaning: 'anxiety', category: 'body sensations', sentiment: 2 },
+  { abbreviation: 'nx', meaning: 'anxiety', category: 'emotions', sentiment: 2 },
   { abbreviation: 'pl', meaning: 'pleasant', category: 'emotions', sentiment: 4 },
   { abbreviation: 'pn', meaning: 'pain', category: 'body sensations', sentiment: 1 },
   { abbreviation: 'pr', meaning: 'pressure', category: 'body sensations', sentiment: 3 },
@@ -73,7 +74,7 @@ export const data: Note[] = [
   { abbreviation: 'rl', meaning: 'releasing', category: 'emotions', sentiment: 4 },
   { abbreviation: 'rr', meaning: 'irritation', category: 'emotions', sentiment: 2 },
   { abbreviation: 'rs', meaning: 'restlessness', category: 'body sensations', sentiment: 2 },
-  { abbreviation: 'rx', meaning: 'relaxing', category: 'emotions', sentiment: 2 },
+  { abbreviation: 'rx', meaning: 'relaxing', category: 'emotions', sentiment: 4 },
   { abbreviation: 'sd', meaning: 'sadness', category: 'emotions', sentiment: 1 },
   { abbreviation: 'ss', meaning: 'seeing', category: 'body sensations', sentiment: 3 },
   { abbreviation: 'tc', meaning: 'itching', category: 'body sensations', sentiment: 2 },
@@ -83,9 +84,10 @@ export const data: Note[] = [
   { abbreviation: 'tt', meaning: 'tightness', category: 'body sensations', sentiment: 2 },
   { abbreviation: 'tw', meaning: 'twitching', category: 'body sensations', sentiment: 2 },
   { abbreviation: 'vb', meaning: 'vibrating', category: 'body sensations', sentiment: 3 },
-  { abbreviation: 'wd', meaning: 'wondering', category: 'body sensations', sentiment: 3 },
+  { abbreviation: 'wd', meaning: 'wondering', category: 'thoughts', sentiment: 3 },
   { abbreviation: 'wn', meaning: 'wanting', category: 'emotions', sentiment: 2 },
   { abbreviation: 'wr', meaning: 'warmth', category: 'body sensations', sentiment: 3 },
+  { abbreviation: 'wy', meaning: 'worry', category: 'emotions', sentiment: 2 },
 ]
 
 // --- Style constants ---
@@ -101,16 +103,19 @@ export const CATEGORY_STYLES: Record<Category, CategoryStyleSet> = {
   emotions: {
     bg: 'bg-violet-50',
     text: 'text-violet-700',
+    border: 'border-violet-200',
     badge: 'bg-violet-100 text-violet-700 border-violet-200',
   },
   'body sensations': {
     bg: 'bg-amber-50',
     text: 'text-amber-700',
+    border: 'border-amber-200',
     badge: 'bg-amber-100 text-amber-700 border-amber-200',
   },
   thoughts: {
     bg: 'bg-cyan-50',
     text: 'text-cyan-700',
+    border: 'border-cyan-200',
     badge: 'bg-cyan-100 text-cyan-700 border-cyan-200',
   },
 }

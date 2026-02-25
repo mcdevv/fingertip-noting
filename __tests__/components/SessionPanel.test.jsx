@@ -55,7 +55,7 @@ describe('SessionPanel', () => {
 
     expect(screen.getByText('Most noted')).toBeInTheDocument()
     expect(screen.getByText('Unique notes used')).toBeInTheDocument()
-    expect(screen.getByText('4 / 42')).toBeInTheDocument()
+    expect(screen.getByText('4 / 43')).toBeInTheDocument()
   })
 
   test('clicking hide stats hides them', () => {

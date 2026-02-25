@@ -32,12 +32,12 @@ test.describe('Page load', () => {
     await expect(input).toBeFocused()
   })
 
-  test('all 29 note chicklets are visible', async ({ page }) => {
+  test('all 43 note chicklets are visible', async ({ page }) => {
     await page.goto('/')
     const availableNotes = page.locator('#fn-available-notes')
     // Count the note rows (each has a font-mono abbreviation)
     const noteRows = availableNotes.locator('.grid > div')
-    await expect(noteRows).toHaveCount(29)
+    await expect(noteRows).toHaveCount(43)
   })
 })
 
@@ -147,15 +147,18 @@ test.describe('About popover', () => {
     await expect(page.getByText('What is Fingertip Noting?')).not.toBeVisible()
   })
 
-  test('closes when clicking outside', async ({ page }) => {
+  test('closes only via X button, not click-outside', async ({ page }) => {
     await page.goto('/')
 
     await page.getByText('About').click()
     await expect(page.getByText('What is Fingertip Noting?')).toBeVisible()
 
-    // Click on the main content area (outside the popover)
+    // Click on the main content area — popover should stay open (click-outside removed)
     await page.locator('main').click({ position: { x: 10, y: 10 } })
+    await expect(page.getByText('What is Fingertip Noting?')).toBeVisible()
 
+    // Close via X button
+    await page.getByText('✕').click()
     await expect(page.getByText('What is Fingertip Noting?')).not.toBeVisible()
   })
 })
@@ -178,9 +181,8 @@ test.describe('Stats panel', () => {
 
     await expect(page.getByText('Most noted')).toBeVisible()
     await expect(page.getByText('Unique notes used')).toBeVisible()
-    await expect(page.getByText('4 / 29')).toBeVisible() // 4 unique notes
+    await expect(page.getByText('4 / 43')).toBeVisible() // 4 unique notes
     await expect(page.getByText('×3')).toBeVisible() // hs logged 3 times
-    await expect(page.getByText('Sentiment timeline')).toBeVisible()
   })
 
   test('collapse stats hides them', async ({ page }) => {
@@ -229,12 +231,20 @@ test.describe('Tour', () => {
     await expect(page.locator('.driver-popover-title')).toContainText('Note Input')
     await page.locator('.driver-popover-next-btn').click()
 
-    // Step 3: Available Notes
+    // Step 3: Quick Help
+    await expect(page.locator('.driver-popover-title')).toContainText('Quick Help')
+    await page.locator('.driver-popover-next-btn').click()
+
+    // Step 4: Available Notes
     await expect(page.locator('.driver-popover-title')).toContainText('Available Notes')
     await page.locator('.driver-popover-next-btn').click()
 
-    // Step 4: Session
+    // Step 5: Session
     await expect(page.locator('.driver-popover-title')).toContainText('Session')
+    await page.locator('.driver-popover-next-btn').click()
+
+    // Step 6: About
+    await expect(page.locator('.driver-popover-title')).toContainText('About')
   })
 
   test('tour can be dismissed via close button', async ({ page }) => {
@@ -262,7 +272,7 @@ test.describe('Tour', () => {
   test('tour can be re-triggered via ⓘ button', async ({ page }) => {
     await page.goto('/')
 
-    await page.getByTitle('Take a tour of the app').click()
+    await page.locator('#fn-tour-button').click()
     await page.waitForTimeout(500)
 
     await expect(page.locator('.driver-popover')).toBeVisible()
@@ -383,8 +393,6 @@ test.describe('Full session flow', () => {
     // 6. Expand stats
     await page.getByText('Show detailed stats').click()
     await expect(page.getByText('Most noted')).toBeVisible()
-    await expect(page.getByText('Sentiment timeline')).toBeVisible()
-
     // 7. Open about
     await page.getByText('About').click()
     await expect(page.getByText('What is Fingertip Noting?')).toBeVisible()

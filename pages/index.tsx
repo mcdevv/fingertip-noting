@@ -171,7 +171,7 @@ export default function FingertipNoting() {
       steps: [
         {
           popover: {
-            title: 'Welcome to Fingertip Noting',
+            title: 'Tour — Welcome to Fingertip Noting',
             description:
               "A mindfulness tool for logging emotions, body sensations, and thoughts in real time using quick 2-letter abbreviations. Designed for desktop browsers — the practice relies on fast keyboard input while you are looking at something else, which isn't practical on a phone.",
             side: 'over',

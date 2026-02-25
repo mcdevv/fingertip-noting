@@ -109,7 +109,7 @@ describe('NoteInput', () => {
     ).toHaveValue('fr')
   })
 
-  test('renders category badge for last noted', () => {
+  test('renders last noted chip without separate category badge', () => {
     const lastNote = {
       abbreviation: 'pn',
       meaning: 'pain',
@@ -117,6 +117,7 @@ describe('NoteInput', () => {
       sentiment: 1,
     }
     render(<NoteInput {...defaultProps} lastNoteUsed={lastNote} />)
-    expect(screen.getByText('body sensations')).toBeInTheDocument()
+    expect(screen.getByText('pain')).toBeInTheDocument()
+    expect(screen.queryByText('body sensations')).not.toBeInTheDocument()
   })
 })

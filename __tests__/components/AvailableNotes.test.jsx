@@ -14,11 +14,11 @@ describe('AvailableNotes', () => {
     expect(screen.getByText('Available Notes')).toBeInTheDocument()
   })
 
-  test('renders all 42 note rows', () => {
+  test('renders all 43 note rows', () => {
     const { container } = render(<AvailableNotes {...defaultProps} />)
     const grid = container.querySelector('.grid.grid-cols-1')
     const rows = grid.querySelectorAll(':scope > div')
-    expect(rows).toHaveLength(42)
+    expect(rows).toHaveLength(43)
   })
 
   test('renders category filter pills', () => {
@@ -44,9 +44,9 @@ describe('AvailableNotes', () => {
     )
     const grid = container.querySelector('.grid.grid-cols-1')
     const rows = grid.querySelectorAll(':scope > div')
-    // All displayed items should be emotions
+    // All displayed items should be emotions (check title attribute)
     rows.forEach((row) => {
-      expect(within(row).getByText('emotions')).toBeInTheDocument()
+      expect(row.getAttribute('title')).toContain('emotions')
     })
   })
 
