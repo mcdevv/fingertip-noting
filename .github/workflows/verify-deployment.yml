@@ -1,0 +1,37 @@
+name: Verify Deployment
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-deployment:
+    runs-on: ubuntu-latest
+    if: ${{ vars.VERCEL_PROJECT_ID != '' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Wait for Vercel to pick up the commit
+        run: sleep 30
+
+      - name: Check Vercel deployment status
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+        run: bash scripts/check-vercel-deployment.sh --timeout 300
+
+  remind-env-vars:
+    runs-on: ubuntu-latest
+    if: ${{ vars.VERCEL_PROJECT_ID == '' }}
+    steps:
+      - name: Reminder — Vercel env vars not configured
+        run: |
+          echo "::warning::Vercel deployment check is skipped."
+          echo "::warning::To enable it, add these in Settings → Secrets and variables → Actions:"
+          echo "::warning::  • Secret: VERCEL_TOKEN"
+          echo "::warning::  • Variable: VERCEL_PROJECT_ID"

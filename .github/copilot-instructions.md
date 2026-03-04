@@ -1,4 +1,10 @@
-# AI Agentic Instructions
+<!-- GitHub Copilot reads this file automatically. -->
+<!-- All agentic AI instructions are defined below. -->
+<!-- If switching to another AI provider, create the appropriate file and copy these instructions: -->
+<!--   Claude (Anthropic VS Code): .claude/instructions.md -->
+<!--   Claude Code (terminal):     CLAUDE.md -->
+<!--   Cursor:                     .cursorrules -->
+<!--   Windsurf:                   .windsurfrules -->
 
 ## QQ Prefix Convention
 
@@ -11,7 +17,6 @@ If a paragraph, line, or item is preceded by **QQ**, it means:
 ## Post-Work Discussion
 
 After completing all code changes, **always** provide a brief discussion of each numbered item from the user's prompt. For each item:
-
 - Summarize what was done (or, for QQ items, the advice given).
 - Note what the user should test in the UI, if applicable. (write this under each item as a sub-bullet point)
 
