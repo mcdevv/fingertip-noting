@@ -35,10 +35,9 @@ When I say **push**, follow these steps in order before pushing:
 When I say **merge to main**, follow these steps:
 
 1. `git checkout main`
-2. `git merge --squash dev`
-3. `git commit -m "<clear summary of changes>"`
-4. `git push origin main`
-5. `git checkout dev` — switch back to dev so I can continue working.
+2. `git merge dev`
+3. `git push origin main`
+4. `git checkout dev` — switch back to dev so I can continue working.
 
 ## Reload Guidance
 

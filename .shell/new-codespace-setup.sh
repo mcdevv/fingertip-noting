@@ -11,6 +11,17 @@
 # ─────────────────────────────────────────────────────
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+# ── Template cleanup (auto-runs in repos created from repo-starter) ──
+run_template_cleanup() {
+  local repo_name
+  repo_name=$(basename "$(git -C "$REPO_ROOT" remote get-url origin 2>/dev/null)" .git 2>/dev/null)
+
+  if [[ "$repo_name" != "repo-starter" ]] && [[ -f "$REPO_ROOT/scripts/init-new-repo.sh" ]]; then
+    source "$REPO_ROOT/scripts/init-new-repo.sh"
+  fi
+}
 
 setup_aliases() {
   local alias_source="source \"${SCRIPT_DIR}/index.sh\""
@@ -117,6 +128,7 @@ setup_dev_branch() {
   fi
 }
 
+run_template_cleanup
 setup_aliases
 setup_dev_branch
 print_cheatsheet
